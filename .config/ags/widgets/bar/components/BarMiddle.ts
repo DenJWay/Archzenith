@@ -126,7 +126,7 @@ function ClientTitle()
     })
 }
 
-export function Center()
+export default () =>
 {
     return Widget.Box({
         class_name: 'bar-middle',

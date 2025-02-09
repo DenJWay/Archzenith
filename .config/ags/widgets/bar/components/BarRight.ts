@@ -219,7 +219,7 @@ function RightPanel()
     })
 }
 
-export function Right()
+export default () =>
 {
     return Widget.Box({
         class_name: "bar-right",
