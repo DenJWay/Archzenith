@@ -1,1 +1,1 @@
-hl.config({ decoration = { rounding = 8 } })
+hl.config({ decoration = { rounding = 9 } })

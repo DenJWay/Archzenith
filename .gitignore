@@ -3,7 +3,7 @@ sync.sh
 
 # Local application caches
 .config/ags/cache/
-
+.config/ags/logs/
 
 # Python caches
 __pycache__/

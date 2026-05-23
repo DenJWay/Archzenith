@@ -207,6 +207,29 @@ Archzenith/
 
 ---
 
+## 🔄 System Updates
+
+Archzenith includes a premium automated update utility (`update.sh`) so that you can easily pull down the latest repository updates and safely deploy them to your system.
+
+### Features
+* 📥 **Git Synchronized**: Automatically pulls the latest commits from GitHub.
+* 🔍 **Precise Change Previews**: Scans your active `~/.config` against the new updates and presents a color-coded modification list.
+* 🛡️ **Cache & Log Safe**: Only applies files tracked by Archzenith. It **never** touches or deletes your personal app caches (`ags/cache/`), logs (`ags/logs/`), or unrelated local settings!
+
+### How to Update
+
+Navigate to your local repository clone and execute the updater:
+```bash
+./update.sh
+```
+
+To run a simulation and preview updates without copying any files:
+```bash
+./update.sh --dry-run
+```
+
+---
+
 ## 🙏 Credits
 
 This configuration is based on and heavily inspired by the outstanding work of:

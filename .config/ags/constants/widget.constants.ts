@@ -2,7 +2,7 @@ import { WidgetSelector } from "../interfaces/widgetSelector.interface";
 import WallpaperViewer from "../widgets/leftPanel/components/WallpaperViewer";
 import ChatBot from "../widgets/leftPanel/components/ChatBot";
 import CustomScripts from "../widgets/leftPanel/components/CustomScripts";
-import Donations from "../widgets/leftPanel/components/Donations";
+import Profile from "../widgets/leftPanel/components/Profile";
 import MediaWidget from "../widgets/MediaWidget";
 import Waifu from "../widgets/rightPanel/components/Waifu";
 
@@ -142,9 +142,9 @@ export const leftPanelWidgetSelectors: WidgetSelector[] = [
     enabled: false,
   },
   {
-    name: "Donations",
-    icon: "",
-    widget: () => Donations(),
+    name: "Profile",
+    icon: "",
+    widget: () => Profile(),
     enabled: true,
   },
 ];

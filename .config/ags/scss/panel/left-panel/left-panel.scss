@@ -10,14 +10,10 @@
     background-color: $background-secondary;
   }
 
-  .widget-actions .Donations {
+  .widget-actions .Profile {
     &:not(:checked) {
-      color: #052d49;
-      background: #f96854;
+      color: $secondary;
+      background: $background-secondary;
     }
-
-    // &:checked {
-    //   box-shadow: 0 0 6px rgba(60, 167, 244, 0.4);
-    // }
   }
 }

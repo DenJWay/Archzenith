@@ -105,13 +105,18 @@ app.start({
         response(`Notification ${id} not found.`);
       }
       return;
-    } else if (cmd == "donations") {
+    } else if (cmd == "profile") {
       const leftPanel = app.get_window(`left-panel-${monitor}`);
       if (leftPanel) {
         leftPanel.show();
-        setGlobalSetting("leftPanel.widget", leftPanelWidgetSelectors[6]);
+        const profileWidget = leftPanelWidgetSelectors.find((w) => w.name === "Profile");
+        if (profileWidget) {
+          setGlobalSetting("leftPanel.widget", profileWidget);
+        } else {
+          setGlobalSetting("leftPanel.widget", leftPanelWidgetSelectors[6]);
+        }
       }
-      response("Donations widget opened.");
+      response("Profile widget opened.");
       return;
     } else if (cmd == "clipboard") {
       const appLauncher = app.get_window(`app-launcher-${monitor}`);

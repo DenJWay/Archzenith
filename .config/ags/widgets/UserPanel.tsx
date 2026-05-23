@@ -18,11 +18,11 @@ import MediaWidget from "./MediaWidget";
 import Pango from "gi://Pango";
 const hyprland = Hyprland.get_default();
 
-// $HOME/.face.icon, if the file doesn't exist, it will return the default user picture path "./assets/userpanel/archeclipse_default_pfp.jpg"
+// $HOME/.face.icon, if the file doesn't exist, it will return the default user picture path "./assets/userpanel/archzenith_default_pfp.jpg"
 const homePfpPath = GLib.getenv("HOME") + "/.face.icon";
 const pfpPath = Gio.File.new_for_path(homePfpPath).query_exists(null)
   ? homePfpPath
-  : `${GLib.get_home_dir()}/.config/ags/assets/userpanel/archeclipse_default_pfp.jpg`;
+  : `${GLib.get_home_dir()}/.config/ags/assets/userpanel/archzenith_default_pfp.jpg`;
 
 const username = GLib.get_user_name();
 const desktopEnv = GLib.getenv("XDG_CURRENT_DESKTOP") || "Unknown DE";
