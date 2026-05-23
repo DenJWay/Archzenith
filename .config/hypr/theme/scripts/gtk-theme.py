@@ -209,13 +209,48 @@ listboxrow:selected,
 .view:selected,
 .view:selected:focus,
 modelbutton:hover,
-modelbutton:selected,
+modelbutton:selected {{
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}}
+
 popover modelbutton:hover,
 popover modelbutton:selected,
 menuitem:hover,
 menuitem:selected {{
-  background-color: @theme_selected_bg_color;
-  color: @theme_selected_fg_color;
+  background-color: {t['accent_rgba_025']} !important;
+  color: {t['fg_color']} !important;
+}}
+
+/* Explicit style for all popovers and their contents / separators / borders to prevent theme bleed-through */
+popover,
+popover contents,
+popover.menu,
+popover.menu contents,
+popover.background.popover,
+.menu-popover,
+.tray-popover {{
+  border: 1px solid {t['accent_rgba_050']} !important;
+  border-radius: 10px !important;
+  background-color: {t['card_bg_color']} !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}}
+
+popover separator,
+popover menu separator,
+popover .menu-separator,
+popover contents separator,
+popover contents menu separator,
+popover contents .menu-separator,
+popover menuitem.separator,
+popover menuitem.separator *,
+popover.menu separator,
+popover.menu .menu-separator {{
+  background-color: {t['accent_rgba_040']} !important;
+  color: {t['accent_rgba_040']} !important;
+  border-color: {t['accent_rgba_040']} !important;
+  border: none !important;
+  min-height: 1px !important;
 }}
 
 /* Disable slow, lagging text and label transitions */
@@ -302,15 +337,50 @@ listboxrow:selected,
 .view:selected,
 .view:selected:focus,
 modelbutton:hover,
-modelbutton:selected,
+modelbutton:selected {{
+  background-color: {t['accent_color']};
+  color: {t['accent_fg_color']};
+}}
+
 popover modelbutton:hover,
 popover modelbutton:selected,
 popover button:hover,
 popover button:selected,
 popover listboxrow:hover,
 popover listboxrow:selected {{
-  background-color: {t['accent_color']};
-  color: {t['accent_fg_color']};
+  background-color: {t['accent_rgba_025']} !important;
+  color: {t['fg_color']} !important;
+}}
+
+/* Explicit style for all popovers and their contents / separators / borders to prevent theme bleed-through */
+popover,
+popover contents,
+popover.menu,
+popover.menu contents,
+popover.background.popover,
+.menu-popover,
+.tray-popover {{
+  border: 1px solid {t['accent_rgba_050']} !important;
+  border-radius: 10px !important;
+  background-color: {t['card_bg_color']} !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}}
+
+popover separator,
+popover menu separator,
+popover .menu-separator,
+popover contents separator,
+popover contents menu separator,
+popover contents .menu-separator,
+popover menuitem.separator,
+popover menuitem.separator *,
+popover.menu separator,
+popover.menu .menu-separator {{
+  background-color: {t['accent_rgba_040']} !important;
+  color: {t['accent_rgba_040']} !important;
+  border-color: {t['accent_rgba_040']} !important;
+  border: none !important;
+  min-height: 1px !important;
 }}
 
 /* Disable slow, lagging text and label transitions */

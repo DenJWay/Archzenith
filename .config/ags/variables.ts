@@ -14,6 +14,7 @@ import { createSubprocess, exec, execAsync } from "ags/process";
 import { notify } from "./utils/notification";
 import { SystemResourcesInterface } from "./interfaces/systemResources.interface";
 import { weatherInterface } from "./interfaces/weather.interface";
+import { refreshCss } from "./utils/scss";
 
 export const NOTIFICATION_DELAY = phi * 3000;
 
@@ -86,6 +87,7 @@ function setGlobalTheme(value: boolean) {
     }`,
   ]).then(() => {
     _setGlobalTheme(value);
+    refreshCss();
   });
 }
 

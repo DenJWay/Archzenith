@@ -64,6 +64,15 @@ menubutton {
   }
 }
 
+modelbutton,
+.model-button {
+  &:hover,
+  &:selected {
+    background: $background-semi-transparent;
+    color: white;
+  }
+}
+
 .toggle {
   border: none;
   padding: 0px;
@@ -208,6 +217,7 @@ popover {
       @include button;
     }
   }
+
 }
 .drag {
   &:hover {
