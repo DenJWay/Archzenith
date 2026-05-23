@@ -12,6 +12,9 @@ local statusBar = scriptsDir .. "/bar.sh"
 local monitor = "$(hyprctl monitors -j | jq -r '.[] | select(.focused == true) | .name')"
 local resizeAmount = 25
 
+-- Resolves the native browser from the defaults module (xdg-settings detection)
+local browser = require("config.defaults.browser")
+
 hl.config({
     binds = {
         workspace_back_and_forth = 1,
@@ -40,7 +43,7 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 -- # open floating terminal
 hl.bind(mainMod .. " + CTRL + T", hl.dsp.exec_cmd("[float] " .. terminal))
 -- # open browser
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("zen-browser"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(browser))
 -- # open dolphin/file manager
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("env QT_STYLE_OVERRIDE=\"\" QT_QPA_PLATFORMTHEME=kde XDG_MENU_PREFIX=plasma- dolphin"))
 -- # open btop in workspace 5

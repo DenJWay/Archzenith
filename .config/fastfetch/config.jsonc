@@ -54,7 +54,7 @@
     {
       "type": "custom",
       "key": "{#separator}│  {#keys}󱡓 Configuration",
-      "format": "ArchEclipse"
+      "format": "ArchZenith"
     },
     {
       "type": "wm",
