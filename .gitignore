@@ -1,6 +1,10 @@
 # Custom Local Scripts
 sync.sh
 
+# Local application caches
+.config/ags/cache/
+
+
 # Python caches
 __pycache__/
 *.py[cod]
