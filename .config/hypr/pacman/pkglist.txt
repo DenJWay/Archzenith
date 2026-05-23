@@ -67,6 +67,8 @@ pamixer
 pavucontrol
 playerctl
 pipewire
+noise-suppression-for-voice
+alsa-utils
 brightnessctl
 hyprcursor
 hyprland

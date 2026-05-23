@@ -105,7 +105,7 @@ The premium installer breaks setup down into **7 modular sections**, allowing yo
 Clone the project repository and run the automated interactive shell installer:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Archzenith.git
+git clone https://github.com/Ahmed5Emad/Archzenith
 cd Archzenith
 chmod +x install.sh
 ./install.sh
