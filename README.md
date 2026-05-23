@@ -207,36 +207,6 @@ Archzenith/
 
 ---
 
-## 🔄 Configuration Synchronization
-
-Archzenith includes a premium local utility (`sync.sh`) to effortlessly keep your active configuration in `~/.config` synchronized with your local repository workspace. 
-
-> [!NOTE]
-> This script is fully local and is automatically ignored by Git (via `.gitignore`) to protect your specific system setups.
-
-### Features
-* 🔍 **Line-by-line Diffing**: Compare edits between your active config and the repo with colorized diffs.
-* 📦 **Modular Scope**: Restricts operations to the 8 core Archzenith config folders, keeping other settings safe.
-* 🗑️ **Deletion Safe**: Seamlessly syncs added or deleted files.
-
-### Usage
-
-```bash
-# 1. Preview actual line-by-line edits (Repository vs Active ~/.config)
-./sync.sh diff
-
-# 2. Back up active changes to the repository folder
-./sync.sh push
-
-# 3. Simulate backing up changes without writing them (Dry-Run)
-./sync.sh push --dry-run
-
-# 4. Deploy repository configurations to active system config
-./sync.sh pull
-```
-
----
-
 ## 🙏 Credits
 
 This configuration is based on and heavily inspired by the outstanding work of:
