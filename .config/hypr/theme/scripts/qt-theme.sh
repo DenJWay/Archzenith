@@ -23,11 +23,11 @@ fi
 ############################
 # 2. Correct Qt variables (THIS FIXES DOLPHIN)
 ############################
-export QT_STYLE_OVERRIDE=kvantum
-export QT_QPA_PLATFORMTHEME=qt6ct
+export QT_STYLE_OVERRIDE=""
+export QT_QPA_PLATFORMTHEME=kde
 
-echo "✔ Qt platform theme: qt6ct (Qt5 + Qt6)"
-echo "✔ Qt style override: kvantum"
+echo "✔ Qt platform theme: kde (Qt5 + Qt6)"
+echo "✔ Qt style override: (using kdeglobals style: Darkly)"
 
 ############################
 # 3. Persist for all sessions
@@ -36,8 +36,8 @@ ENV_FILE="${HOME}/.config/environment.d/qt-theme.conf"
 mkdir -p "$(dirname "$ENV_FILE")"
 
 cat > "$ENV_FILE" <<EOF
-QT_STYLE_OVERRIDE=kvantum
-QT_QPA_PLATFORMTHEME=qt6ct
+QT_STYLE_OVERRIDE=""
+QT_QPA_PLATFORMTHEME=kde
 EOF
 
 echo "✔ Environment variables persisted (${ENV_FILE})"

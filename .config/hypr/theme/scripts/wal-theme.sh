@@ -100,7 +100,18 @@ if [[ "${target_theme}" != "${current_theme}" ]]; then
     "${SCRIPTS_DIR}/cursor-theme.sh" || true
     "${SCRIPTS_DIR}/gtk-theme.sh" || true
     "${SCRIPTS_DIR}/qt-theme.sh" || true
-    "${SCRIPTS_DIR}/icon-theme.sh" || true
+fi
+
+# ALWAYS run the dynamic color & icon orchestrator on wallpaper change.
+# This matches colors from cwal, runs kde-material-you-colors, and syncs Tela icons.
+if [[ -f "${SCRIPTS_DIR}/icons.py" ]]; then
+    echo "Running dynamic window and icon theme synchronization..."
+    python3 "${SCRIPTS_DIR}/icons.py" &
+fi
+
+if [[ -f "${SCRIPTS_DIR}/gtk-theme.py" ]]; then
+    echo "Running dynamic GTK theme synchronization..."
+    python3 "${SCRIPTS_DIR}/gtk-theme.py" &
 fi
 
 # Update pywalfox if available

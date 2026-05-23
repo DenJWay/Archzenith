@@ -6,7 +6,7 @@ format = """
 $character\
 $os$hostname\
 $directory\
-[](#1C3A5E)$time[ ](#1C3A5E)$cmd_duration\
+$cmd_duration\
 $git_branch\
 $git_status \
 $python\
@@ -36,10 +36,7 @@ continuation_prompt = '▶▶ '
 error_symbol = "X "
 
 [time]
-disabled = false
-time_format = "%r"                                      # Hour:Minute Format
-style = "bg:#1d2230"
-format = '[[ 󱑍 $time ](bg:#1C3A5E fg:#8DFBD2)]($style)'
+disabled = true
 
 [cmd_duration]
 format = 'last command: [$duration](bold yellow)'

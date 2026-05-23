@@ -197,6 +197,19 @@ export default ({ className }: { className?: string | Accessor<string> }) => {
     </box>
   );
 
+  const Header = () => (
+    <box class="history-header" spacing={10} valign={Gtk.Align.CENTER}>
+      <label class="history-title" label="Notifications" hexpand xalign={0} />
+      <button
+        class="clear-all-button"
+        label="Clear All"
+        onClicked={() => {
+          notifd.get_notifications().forEach((n) => n.dismiss());
+        }}
+      />
+    </box>
+  );
+
   const NotificationsDisplay = (
     <scrolledwindow
       vexpand
@@ -222,7 +235,9 @@ export default ({ className }: { className?: string | Accessor<string> }) => {
       orientation={Gtk.Orientation.VERTICAL}
       spacing={8}
     >
+      <Header />
       {NotificationsDisplay}
     </box>
   );
 };
+

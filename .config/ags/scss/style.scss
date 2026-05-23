@@ -19,7 +19,7 @@
 
 @import "panel/left-panel/left-panel.scss";
 @import "panel/left-panel/components/chat-bot.scss";
-@import "panel/left-panel/components/booru.scss";
+@import "panel/left-panel/components/wallpaper.scss";
 @import "panel/left-panel/components/custom-scripts.scss";
 @import "panel/left-panel/components/manga.scss";
 @import "panel/left-panel/components/settings.scss";
@@ -38,14 +38,16 @@
 @import "widgets/cava.scss";
 @import "widgets/weather.scss";
 @import "widgets/bandwidth.scss";
-@import "widgets/booru-image.scss";
+@import "widgets/wallpaper-image.scss";
 @import "widgets/keybind.scss";
 @import "widgets/keystroke-visualizer.scss";
 @import "widgets/picture.scss";
 @import "widgets/control-panel.scss";
 
 window,
+window.background.popover,
 popover {
   font-family: "JetBrainsMono NFP", monospace;
+  background: transparent;
   background-color: transparent;
 }

@@ -29,23 +29,11 @@ export const chatBotApis: Api[] = [
   },
 ];
 
-export const booruApis: Api[] = [
+export const wallpaperApis: Api[] = [
   {
-    name: "Danbooru",
-    value: "danbooru",
-    url: "https://danbooru.donmai.us/",
-    idSearchUrl: "https://danbooru.donmai.us/posts/",
-  },
-  {
-    name: "Gelbooru",
-    value: "gelbooru",
-    url: "https://gelbooru.com/",
-    idSearchUrl: "https://gelbooru.com/index.php?page=post&s=view&id=",
-  },
-  {
-    name: "Safebooru",
-    value: "safebooru",
-    url: "https://safebooru.donmai.us/",
-    idSearchUrl: "https://safebooru.donmai.us/posts/",
+    name: "Wallhaven",
+    value: "wallhaven",
+    url: "https://wallhaven.cc/",
+    idSearchUrl: "https://wallhaven.cc/w/",
   },
 ];

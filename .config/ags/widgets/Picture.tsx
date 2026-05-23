@@ -1,7 +1,9 @@
-import { Accessor } from "ags";
+import { Accessor, createState, createBinding } from "ags";
 import Gdk from "gi://Gdk";
 import Gio from "gi://Gio";
 import { Gtk } from "ags/gtk4";
+import GLib from "gi://GLib";
+import { execAsync } from "ags/process";
 
 interface PictureProps {
   class?: Accessor<string> | string;
@@ -13,6 +15,7 @@ interface PictureProps {
   info?: string[];
   $?: (self: Gtk.Picture) => void;
 }
+
 export default function Picture({
   class: className,
   height,
@@ -23,6 +26,59 @@ export default function Picture({
   info,
   $,
 }: PictureProps) {
+  const [resolvedPath, setResolvedPath] = createState<string>("");
+
+  const processPath = (path: string) => {
+    if (!path || typeof path !== "string") {
+      setResolvedPath("");
+      return;
+    }
+
+    if (path.startsWith("file://")) {
+      setResolvedPath(path.replace("file://", ""));
+      return;
+    }
+
+    if (path.startsWith("http://") || path.startsWith("https://")) {
+      try {
+        const hash = GLib.compute_checksum_for_string(GLib.ChecksumType.MD5, path, -1);
+        const cacheDir = `${GLib.get_user_cache_dir()}/ags/media`;
+
+        GLib.mkdir_with_parents(cacheDir, 0o755);
+        const localPath = `${cacheDir}/${hash}`;
+
+        if (GLib.file_test(localPath, GLib.FileTest.EXISTS)) {
+          setResolvedPath(localPath);
+        } else {
+          execAsync(["curl", "-s", "-f", "-L", "-A", "Mozilla/5.0", "-o", localPath, path])
+            .then(() => {
+              setResolvedPath(localPath);
+            })
+            .catch((err) => {
+              console.error("Failed to download cover art:", err);
+              setResolvedPath("");
+            });
+        }
+      } catch (e) {
+        console.error("Error hashing or checking local path:", e);
+        setResolvedPath("");
+      }
+      return;
+    }
+
+    setResolvedPath(path);
+  };
+
+  if (file != undefined) {
+    if (typeof file === "string") {
+      processPath(file);
+    } else if (file.subscribe) {
+      file.subscribe((val) => processPath(val));
+      const initial = file.get ? file.get() : "";
+      if (initial) processPath(initial);
+    }
+  }
+
   return (
     <overlay
       class="image"
@@ -55,13 +111,9 @@ export default function Picture({
               : className!((c) => "image " + c)
             : "image"
         }
-        file={
-          file != undefined
-            ? typeof file === "string"
-              ? Gio.File.new_for_path(file)
-              : file!((f) => Gio.File.new_for_path(f))
-            : undefined
-        }
+        file={resolvedPath((p) =>
+          p ? Gio.File.new_for_path(p) : null
+        )}
         paintable={
           paintable != undefined
             ? typeof paintable === "object"
@@ -92,3 +144,4 @@ export default function Picture({
     </overlay>
   );
 }
+

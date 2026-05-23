@@ -1,4 +1,4 @@
-import { Accessor, createState } from "ags";
+import { Accessor, createState, createComputed } from "ags";
 import Apps from "gi://AstalApps";
 
 import { writeJSONFile } from "../../utils/json";
@@ -137,6 +137,7 @@ export default ({
   const [Results, setResults] = createState<LauncherApp[]>([]);
 
   const [history, setHistory] = createState<string[]>([]);
+  const [selectedIndex, setSelectedIndex] = createState<number>(0);
 
   function getInstalledAppByName(appName: string): Apps.Application | null {
     return (
@@ -179,6 +180,7 @@ export default ({
       entryWidget.buffer.text = "";
     }
     setResults([]);
+    setSelectedIndex(0);
   }
 
   function launchApp(app: LauncherApp) {
@@ -285,7 +287,9 @@ export default ({
             {(result, index) => (
               <AppButton
                 element={result}
-                className={index.peek() === 0 ? "checked" : ""}
+                className={createComputed(() => {
+                  return selectedIndex() === index() ? "checked" : "";
+                })}
                 onLaunch={onLaunch}
               />
             )}
@@ -312,6 +316,7 @@ export default ({
 
     debounceTimer = setTimeout(async () => {
       try {
+        setSelectedIndex(0);
         if (!text || text.trim() === "") {
           setResults([]);
           return;
@@ -553,6 +558,24 @@ export default ({
                 _keycode: number,
                 state: number,
               ) => {
+                const itemsCount = Results.get().length;
+
+                if (keyval === Gdk.KEY_Down) {
+                  if (itemsCount > 0) {
+                    setSelectedIndex((selectedIndex.get() + 1) % itemsCount);
+                  }
+                  return true;
+                }
+
+                if (keyval === Gdk.KEY_Up) {
+                  if (itemsCount > 0) {
+                    setSelectedIndex(
+                      (selectedIndex.get() - 1 + itemsCount) % itemsCount
+                    );
+                  }
+                  return true;
+                }
+
                 const isEnter =
                   keyval === Gdk.KEY_Return || keyval === Gdk.KEY_KP_Enter;
                 if (!isEnter) return false;
@@ -561,8 +584,9 @@ export default ({
                   (state & Gdk.ModifierType.SHIFT_MASK) !== 0;
                 if (isShiftPressed) return false;
 
-                if (Results.get().length > 0) {
-                  launchApp(Results.get()[0]);
+                const currentIdx = selectedIndex.get();
+                if (itemsCount > 0 && currentIdx >= 0 && currentIdx < itemsCount) {
+                  launchApp(Results.get()[currentIdx]);
                 }
                 return true;
               }}

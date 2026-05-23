@@ -30,5 +30,8 @@ $foreground-secondary: mix($foreground, $secondary, $phi-percentage);
 
 $background-semi-transparent: rgba($background, $OPACITY + 0.2);
 
+$background-neutral-transparent: rgba(0, 0, 0, $OPACITY);
+$background-neutral-semi-transparent: rgba(0, 0, 0, $OPACITY + 0.2);
+
 $foreground-tertiary: mix($foreground, $tertiary, $phi-percentage);
 $background-tertiary: mix($background, $tertiary, $phi-percentage);

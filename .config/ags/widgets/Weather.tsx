@@ -151,11 +151,6 @@ export function Weather({ moreDetails = false }: { moreDetails?: boolean }) {
             <box orientation={Gtk.Orientation.VERTICAL} spacing={12}>
               <box
                 class={`weather-section`}
-                css={`
-                  background-color: ${weatherCodes[current.weather_code]
-                    ?.background || "#000000"};
-                  color: white;
-                `}
                 orientation={Gtk.Orientation.VERTICAL}
                 spacing={10}
               >
@@ -423,16 +418,6 @@ export function WeatherButton() {
     <button
       class="weather-button"
       tooltipText={"click to open"}
-      css={weatherData((w) => {
-        if (!w) {
-          return "";
-        }
-        return `background-color: ${
-          weatherCodes[w.current.weather_code]?.background || "#000000"
-        };
-        color: white;
-      `;
-      })}
       onClicked={() => {
         if (!popover) return;
         if (popover.visible) popover.popdown();
@@ -440,10 +425,12 @@ export function WeatherButton() {
       }}
       $={(self) => {
         popover = new Gtk.Popover({
-          has_arrow: true,
+          has_arrow: false,
           position: Gtk.PositionType.BOTTOM,
           autohide: true,
         });
+        (popover as any).set_has_arrow(false);
+        (popover as any).set_offset(0, 8);
 
         popover.set_child((<Weather moreDetails />) as unknown as Gtk.Widget);
         popover.set_parent(self);

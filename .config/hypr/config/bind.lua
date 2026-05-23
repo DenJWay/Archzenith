@@ -24,7 +24,9 @@ local mainMod = "SUPER"
 
 -- ## Window Management
 -- # fullscreen active window
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
+hl.bind("SUPER + S", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+-- # maximize active window
+hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 -- # close active window
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- # float for active window
@@ -34,9 +36,13 @@ hl.bind(mainMod .. " + CTRL + Space", hl.dsp.window.pin())
 
 -- ## Open Apps
 -- # open terminal
-hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 -- # open floating terminal
-hl.bind(mainMod .. " + CTRL + Return", hl.dsp.exec_cmd("[float] " .. terminal))
+hl.bind(mainMod .. " + CTRL + T", hl.dsp.exec_cmd("[float] " .. terminal))
+-- # open browser
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("zen-browser"))
+-- # open dolphin/file manager
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("env QT_STYLE_OVERRIDE=\"\" QT_QPA_PLATFORMTHEME=kde XDG_MENU_PREFIX=plasma- dolphin"))
 -- # open btop in workspace 5
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("[workspace 5] " .. terminal .. " btop"))
 
@@ -44,7 +50,7 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("[workspace 5] " .. terminal .. " bto
 -- # start -- refresh main bar
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(statusBar))
 -- # toggle app launcher
-hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd("ags toggle app-launcher-" .. monitor))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("ags toggle app-launcher-" .. monitor))
 -- # toggle media panel
 hl.bind(mainMod .. " + m", hl.dsp.exec_cmd("ags toggle media-" .. monitor))
 -- # toggle right panel
@@ -52,7 +58,7 @@ hl.bind(mainMod .. " + r", hl.dsp.exec_cmd("ags toggle right-panel-" .. monitor)
 -- # toggle left panel
 hl.bind(mainMod .. " + l", hl.dsp.exec_cmd("ags toggle left-panel-" .. monitor))
 -- # toggle wallpaper switcher
-hl.bind(mainMod .. " + w", hl.dsp.exec_cmd("ags toggle wallpaper-switcher-" .. monitor))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("ags toggle wallpaper-switcher-" .. monitor))
 -- # toggle user panel
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("ags toggle user-panel-" .. monitor))
 -- # open clipboard manager
@@ -63,10 +69,10 @@ hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("ags request emojis " .. monitor
 hl.bind(mainMod .. " + ALT + n", hl.dsp.exec_cmd("ags request notes " .. monitor))
 
 -- ## Screenshot and Screen Record Keybinds
--- # screenshot workspace
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshot .. " --now"))
+-- # screenshot full screen
+hl.bind("Print", hl.dsp.exec_cmd(screenshot .. " --now"))
 -- # screenshot area
-hl.bind(mainMod .. " + CTRL + SHIFT + S", hl.dsp.exec_cmd(screenshot .. " --area"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshot .. " --area"))
 -- # screen record workspace
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(scriptsDir .. "/screenrecord.sh --now"))
 -- # screen record area
@@ -74,11 +80,11 @@ hl.bind(mainMod .. " + CTRL + SHIFT + R", hl.dsp.exec_cmd(scriptsDir .. "/screen
 
 -- ## Special Workspace Keybinds
 -- # move to special workspace
-hl.bind(mainMod .. " + CTRL + S", hl.dsp.window.move({ workspace = "special" }))
+--hl.bind(mainMod .. " + CTRL + S", hl.dsp.window.move({ workspace = "special" }))
 -- # toggle special workspace
-hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special())
+--hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special())
 
-hl.bind("ALT + F10", hl.dsp.exec_cmd(keyboardLayout))
+--hl.bind("ALT + F10", hl.dsp.exec_cmd(keyboardLayout))
 
 -- ## Media, Brightness and Volume Controls
 -- # volume up
@@ -92,6 +98,13 @@ hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
     { locked = true, repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
+
+-- # media playback
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl pause"), { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind("XF86AudioStop", hl.dsp.exec_cmd("playerctl stop"), { locked = true })
 
 -- # brightness up
 hl.bind("ALT + F3", hl.dsp.exec_cmd("brightnessctl set +10%"), { locked = true, repeating = true })

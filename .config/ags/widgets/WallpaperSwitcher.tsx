@@ -469,7 +469,12 @@ export default ({
             ({ wallpaperSwitcher }) => wallpaperSwitcher.category,
           )}
         />
-        <popover>
+        <popover
+          $={(self) => {
+            self.set_has_arrow(false);
+            self.set_offset(0, 8);
+          }}
+        >
           <With value={wallpapers}>
             {(wallpapers) => (
               <box

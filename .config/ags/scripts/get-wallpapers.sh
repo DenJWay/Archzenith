@@ -16,7 +16,7 @@ generate_thumbnails() {
     mkdir -p "$thumb_dir"
     
     # Generate missing thumbnails in parallel, preserving folder structure
-    find "$source_dir" -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" -o -iname "*.bmp" -o -iname "*.gif" -o -iname "*.svg" -o -iname "*.mp4" -o -iname "*.webm" -o -iname "*.mkv" -o -iname "*.mov" \) | while read -r wallpaper; do
+    while read -r wallpaper; do
         # Get relative path from source_dir to preserve folder structure
         relative_path="${wallpaper#$source_dir/}"
         relative_no_ext="${relative_path%.*}"
@@ -41,7 +41,7 @@ generate_thumbnails() {
                     ;;
             esac
         fi
-    done
+    done < <(find "$source_dir" -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" -o -iname "*.bmp" -o -iname "*.gif" -o -iname "*.svg" -o -iname "*.mp4" -o -iname "*.webm" -o -iname "*.mkv" -o -iname "*.mov" \))
     
     wait # Ensure all parallel processes finish before proceeding
     

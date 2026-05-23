@@ -16,8 +16,8 @@ interface CircularProgressProps {
 export default function CircularProgress({
   value,
   className = "",
-  height = 20,
-  width = 20,
+  height = 16,
+  width = 16,
   tooltipText,
   icon,
   visible = true,
@@ -25,7 +25,14 @@ export default function CircularProgress({
   const drawingArea = new Gtk.DrawingArea({
     width_request: width,
     height_request: height,
+    halign: Gtk.Align.CENTER,
+    valign: Gtk.Align.CENTER,
   });
+  if (className) {
+    className.split(" ").forEach((cls) => {
+      if (cls.trim()) drawingArea.add_css_class(cls.trim());
+    });
+  }
 
   // Draw function reacts to the current `value`
   drawingArea.set_draw_func((area, cr, width, height) => {
@@ -33,7 +40,7 @@ export default function CircularProgress({
     const cy = height / 2;
     const radius = Math.min(width, height) / 2 - 1;
 
-    cr.setLineWidth(3);
+    cr.setLineWidth(2);
 
     // Background circle
     cr.setSourceRGBA(0.5, 0.5, 0.5, 0.3);
@@ -54,6 +61,8 @@ export default function CircularProgress({
       class={`circular-progress ${className}`}
       spacing={5}
       tooltip-text={tooltipText}
+      halign={Gtk.Align.CENTER}
+      valign={Gtk.Align.CENTER}
     >
       <overlay>
         {drawingArea}

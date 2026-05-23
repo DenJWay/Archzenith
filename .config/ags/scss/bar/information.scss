@@ -6,7 +6,7 @@
   .mpris {
     menubutton > button {
       padding: 0;
-      background-color: black;
+      background-color: $background-transparent;
 
       label {
         color: white;
@@ -14,6 +14,7 @@
       }
       .cover-art {
         opacity: 0.4;
+        border-radius: 50px;
       }
       .content {
         padding: 5px;

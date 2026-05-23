@@ -37,13 +37,8 @@ jq
 translate-shell
 python2-bin
 python-requests
-zsh
-zsh-auto-notify
-zsh-history-substring-search
-zsh-syntax-highlighting
-zsh-autosuggestions-git
-zsh-sudo-git
-fzf-tab-git
+fish
+
 
 # ____            _                                   _ 
 #/ ___| _   _ ___| |_ ___ _ __ ___     __ _ _ __   __| |
@@ -88,15 +83,7 @@ hyprland
 #| | | | | |  __/ (_| | | (_| |
 #|_| |_| |_|\___|\__,_|_|\__,_|
 #  
-swayimg
-kitty
-grimblast-git
-grim
-wf-recorder
 vlc
-imagemagick
-mpvpaper
-zenity
 
 # _____ _                                                _   _   _ ___ 
 #|_   _| |__   ___ _ __ ___   ___  ___    __ _ _ __   __| | | | | |_ _|
@@ -125,10 +112,7 @@ hyprpolkitagent
 ttf-jetbrains-mono-nerd
 noto-fonts-emoji
 phinger-cursors
-whitesur-gtk-theme
-whitesur-icon-theme
-kvantum
-kvantum-theme-whitesur-git
+kde-material-you-colors-git
 qt5ct
 qt6ct-kde
 c-lolcat

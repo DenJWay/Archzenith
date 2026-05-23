@@ -3,8 +3,8 @@ import {
   leftPanelWidgetSelectors,
   rightPanelWidgetSelectors,
 } from "../constants/widget.constants";
-import { booruApis, chatBotApis } from "../constants/api.constants";
-import { BooruImage } from "../class/BooruImage";
+import { wallpaperApis, chatBotApis } from "../constants/api.constants";
+import { WallpaperImage } from "../class/WallpaperImage";
 import { dateFormats } from "../constants/date.constants";
 import { phi, phi_min } from "../constants/phi.constants";
 import { Settings } from "../interfaces/settings.interface";
@@ -184,8 +184,8 @@ export const defaultSettings: Settings = {
   waifuWidget: {
     input_history: "",
     visibility: true,
-    current: new BooruImage(),
-    api: booruApis[0],
+    current: new WallpaperImage(),
+    api: wallpaperApis[0],
   },
   rightPanel: {
     exclusivity: true,
@@ -203,14 +203,14 @@ export const defaultSettings: Settings = {
     api: chatBotApis[0],
     imageGeneration: false,
   },
-  booru: {
-    api: booruApis[0],
+  wallpaper: {
+    api: wallpaperApis[0],
     tags: [],
     limit: Math.round(20 * phi_min), // 20 → 20*0.618 ≈ 12
     page: 1,
     columns: 2,
     bookmarks: [],
-    selectedTab: booruApis[0].name,
+    selectedTab: wallpaperApis[0].name,
   },
   crypto: {
     favorite: {
@@ -250,55 +250,6 @@ export const defaultSettings: Settings = {
       key: {
         name: "OpenRouter API Key",
         value: "",
-        type: "string",
-        min: 1,
-        max: 256,
-      },
-    },
-    danbooru: {
-      user: {
-        name: "Danbooru API User",
-        value: "publicapi",
-        type: "string",
-        min: 1,
-        max: 256,
-      },
-      key: {
-        name: "Danbooru API Key",
-        value: "Pr5ddYN7P889AnM6nq2nhgw1",
-        type: "string",
-        min: 1,
-        max: 256,
-      },
-    },
-    gelbooru: {
-      user: {
-        name: "Gelbooru API User",
-        value: "1667355",
-        type: "string",
-        min: 1,
-        max: 256,
-      },
-      key: {
-        name: "Gelbooru API Key",
-        value:
-          "1ccd9dd7c457c2317e79bd33f47a1138ef9545b9ba7471197f477534efd1dd05",
-        type: "string",
-        min: 1,
-        max: 256,
-      },
-    },
-    safebooru: {
-      user: {
-        name: "Safebooru API User",
-        value: "publicapi",
-        type: "string",
-        min: 1,
-        max: 256,
-      },
-      key: {
-        name: "Safebooru API Key",
-        value: "Pr5ddYN7P889AnM6nq2nhgw1",
         type: "string",
         min: 1,
         max: 256,

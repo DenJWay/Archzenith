@@ -3,9 +3,12 @@
   padding: 1em;
 
   .header {
+    margin-bottom: 0.6em;
+
     .title {
       font-weight: 700;
       font-size: 1.05em;
+      color: $foreground;
     }
 
     .refresh {
@@ -16,48 +19,74 @@
 
   .resource-columns {
     .resource-column {
-      @include button;
+      // Flat and transparent by default to avoid cluttered card-in-card nesting
+      background: transparent;
+      border: none;
+      padding: 0.4em 0.6em;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
 
-      // border: 0px solid $secondary;
-      // border-bottom-width: 5px;
-      // border-left-width: 2px;
-      // border-right-width: 2px;
+      // Safe, non-jumpy hover highlight
+      &:hover {
+        background: rgba($foreground, 0.03);
+      }
 
       .column-title {
         font-size: 1.05em;
         font-weight: 700;
-        margin-bottom: 3px;
+        margin-bottom: 4px;
       }
 
       .metric {
-        font-size: 0.95em;
+        font-size: 0.9em;
+        color: rgba($foreground, 0.8);
       }
     }
 
-    // .resource-column.cpu {
-    //   border-left: 3px solid $blue;
-    //   .column-title {
-    //     color: $blue;
-    //   }
-    // }
-
-    // .resource-column.ram {
-    //   border-left: 3px solid $green;
-    //   .column-title {
-    //     color: $green;
-    //   }
-    // }
-
-    // .resource-column.gpu {
-    //   border-left: 3px solid $red;
-    //   .column-title {
-    //     color: $red;
-    //   }
-    // }
   }
 
   .updated-at {
-    color: $foreground-secondary;
-    font-size: 0.85em;
+    color: rgba($foreground, 0.4);
+    font-size: 0.8em;
+    font-style: italic;
+    margin-top: 0.4em;
   }
 }
+
+popover.resource-monitor-popover {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+
+  contents {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  arrow {
+    background: transparent !important;
+    border: none !important;
+  }
+
+  contents > * {
+    background: $background-transparent !important;
+    border: 1px solid rgba($foreground, 0.05) !important;
+    padding: 1.2em !important;
+    min-width: 420px;
+    margin-top: 8px !important; /* Visual floating gap below the bar */
+
+    .resource-columns {
+      margin-top: 0.4em;
+
+      .resource-column {
+        padding: 0.6em 0.8em;
+        min-width: 120px;
+      }
+    }
+  }
+}
+
+

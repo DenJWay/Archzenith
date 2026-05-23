@@ -253,6 +253,11 @@ bool get_wallpaper_for_workspace(const char* monitor, int workspace_id, char* wa
     
     FILE* fp = fopen(config_path, "r");
     if (!fp) {
+        snprintf(config_path, sizeof(config_path), "%s/wallpaper-daemon/config/defaults.conf", hypr_dir);
+        fp = fopen(config_path, "r");
+    }
+    
+    if (!fp) {
         char error_msg[512];
         snprintf(error_msg, sizeof(error_msg), "Cannot open config at %s: %s", config_path, strerror(errno));
         notify_error("get_wallpaper_for_workspace", error_msg);
@@ -272,6 +277,37 @@ bool get_wallpaper_for_workspace(const char* monitor, int workspace_id, char* wa
             wallpaper[size - 1] = '\0';
             found = true;
             break;
+        }
+    }
+    
+    /* Fallback 1: Try workspace 1 if the specific workspace was not found */
+    if (!found && workspace_id != 1) {
+        fseek(fp, 0, SEEK_SET);
+        strcpy(ws_key, "w-1=");
+        while (fgets(line, sizeof(line), fp)) {
+            line[strcspn(line, "\n")] = 0;
+            
+            if (strncmp(line, ws_key, strlen(ws_key)) == 0) {
+                strncpy(wallpaper, line + strlen(ws_key), size - 1);
+                wallpaper[size - 1] = '\0';
+                found = true;
+                break;
+            }
+        }
+    }
+    
+    /* Fallback 2: Try to find ANY first w- key in the file */
+    if (!found) {
+        fseek(fp, 0, SEEK_SET);
+        while (fgets(line, sizeof(line), fp)) {
+            line[strcspn(line, "\n")] = 0;
+            if (strncmp(line, "w-", 2) == 0 && strchr(line, '=')) {
+                char* val = strchr(line, '=') + 1;
+                strncpy(wallpaper, val, size - 1);
+                wallpaper[size - 1] = '\0';
+                found = true;
+                break;
+            }
         }
     }
     
@@ -606,34 +642,41 @@ int main() {
     printf("Setting initial wallpapers...\n");
     change_wallpaper();
     
-    printf("Connecting to Hyprland socket...\n");
-    int sock = connect_to_hyprland_socket();
-    if (sock < 0) {
-        notify_error("main", "Failed to connect to Hyprland event socket");
-        return 1;
-    }
-    
-    printf("Listening for workspace changes...\n");
-    
-    FILE* sock_file = fdopen(sock, "r");
-    if (!sock_file) {
-        char error_msg[512];
-        snprintf(error_msg, sizeof(error_msg), "fdopen failed: %s", strerror(errno));
-        notify_error("main", error_msg);
-        close(sock);
-        return 1;
-    }
-    
-    char buffer[MAX_LINE_LEN];
-    while (fgets(buffer, sizeof(buffer), sock_file)) {
-        buffer[strcspn(buffer, "\n")] = 0;
-        
-        if (strstr(buffer, "workspace>>") || strstr(buffer, "focusedmon>>")) {
-            printf("Workspace/Monitor change detected, updating wallpaper...\n");
-            change_wallpaper();
+    while (1) {
+        printf("Connecting to Hyprland socket...\n");
+        int sock = connect_to_hyprland_socket();
+        if (sock < 0) {
+            printf("Failed to connect to Hyprland event socket, retrying in 5 seconds...\n");
+            sleep(5);
+            continue;
         }
+        
+        printf("Listening for workspace changes...\n");
+        
+        FILE* sock_file = fdopen(sock, "r");
+        if (!sock_file) {
+            char error_msg[512];
+            snprintf(error_msg, sizeof(error_msg), "fdopen failed: %s", strerror(errno));
+            notify_error("main", error_msg);
+            close(sock);
+            sleep(5);
+            continue;
+        }
+        
+        char buffer[MAX_LINE_LEN];
+        while (fgets(buffer, sizeof(buffer), sock_file)) {
+            buffer[strcspn(buffer, "\n")] = 0;
+            
+            if (strstr(buffer, "workspace>>") || strstr(buffer, "focusedmon>>")) {
+                printf("Workspace/Monitor change detected, updating wallpaper...\n");
+                change_wallpaper();
+            }
+        }
+        
+        fclose(sock_file);
+        printf("Lost connection to Hyprland socket, reconnecting in 2 seconds...\n");
+        sleep(2);
     }
     
-    fclose(sock_file);
     return 0;
 }

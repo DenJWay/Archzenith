@@ -163,39 +163,19 @@ function Battery() {
     "percentage",
   )((p) => `${Math.floor(p * 100)}%`);
 
-  const setProfile = (profile: string) => {
-    powerprofiles.set_active_profile(profile);
-  };
-
   return (
-    <menubutton
+    <box
       visible={createBinding(battery, "isPresent")}
       tooltipMarkup={createComputed(() => {
         const profile = powerprofiles.active_profile;
         return `Battery: ${percent.peek()} \nProfile: ${profile}`;
       })}
+      spacing={5}
+      class="battery"
     >
-      <box spacing={5} class="battery">
-        <image iconName={createBinding(battery, "iconName")} />
-        <label label={percent} />
-      </box>
-      <popover
-        $={(self) => {
-          self.connect("notify::visible", () => {
-            if (self.visible) self.add_css_class("popover-open");
-            else if (self.get_child()) self.remove_css_class("popover-open");
-          });
-        }}
-      >
-        <box orientation={Gtk.Orientation.VERTICAL}>
-          {powerprofiles.get_profiles().map(({ profile }) => (
-            <button onClicked={() => setProfile(profile)}>
-              <label label={profile} xalign={0} />
-            </button>
-          ))}
-        </box>
-      </popover>
-    </menubutton>
+      <image pixelSize={11} iconName={createBinding(battery, "iconName")} />
+      <label label={percent} />
+    </box>
   );
 }
 
@@ -315,11 +295,32 @@ function Tray() {
   const MAX_VISIBLE = 3;
 
   const init = (btn: Gtk.MenuButton, item: AstalTray.TrayItem) => {
-    btn.menuModel = item.menuModel;
-    btn.insert_action_group("dbusmenu", item.actionGroup);
-    item.connect("notify::action-group", () => {
+    try {
+      btn.menuModel = item.menuModel;
       btn.insert_action_group("dbusmenu", item.actionGroup);
-    });
+      
+      const connId = item.connect("notify::action-group", () => {
+        try {
+          if (btn && typeof btn.insert_action_group === "function" && item && item.actionGroup) {
+            btn.insert_action_group("dbusmenu", item.actionGroup);
+          }
+        } catch (e) {
+          console.error("Error updating system tray action group:", e);
+        }
+      });
+      
+      btn.connect("destroy", () => {
+        try {
+          if (item && typeof item.disconnect === "function" && connId) {
+            item.disconnect(connId);
+          }
+        } catch (e) {
+          console.error("Error disconnecting system tray action-group notify:", e);
+        }
+      });
+    } catch (e) {
+      console.error("Error initializing system tray item:", e);
+    }
   };
 
   const visibleItems = items((itemList) => itemList.slice(0, MAX_VISIBLE));
@@ -352,6 +353,8 @@ function Tray() {
                 <image pixelSize={11} iconName="view-more-symbolic" />
                 <popover
                   $={(self) => {
+                    self.set_has_arrow(false);
+                    self.set_offset(0, 8);
                     self.connect("notify::visible", () => {
                       if (self.visible) self.add_css_class("popover-open");
                       else if (self.get_child())
@@ -398,10 +401,13 @@ function ResourceMonitor() {
       class="resource-monitor"
       $={(self) => {
         const popover = new Gtk.Popover({
-          has_arrow: true,
+          has_arrow: false,
           position: Gtk.PositionType.BOTTOM,
           autohide: false,
         });
+        (popover as any).set_has_arrow(false);
+        (popover as any).set_offset(0, 8);
+        popover.add_css_class("resource-monitor-popover");
 
         popover.set_child(
           SystemResources({
@@ -451,7 +457,7 @@ function ResourceMonitor() {
       />
       <With value={systemResourcesData}>
         {(res) => (
-          <box spacing={10}>
+          <box spacing={6}>
             <CircularProgress
               visible={res?.cpuLoad !== undefined}
               tooltipText={`CPU Usage ${res?.cpuLoad}%`}
@@ -484,7 +490,12 @@ function ControlPanelButton() {
   return (
     <menubutton $={(self) => connectPopoverEvents(self, "barWindow")}>
       <label label="󱗼" />
-      <popover>
+      <popover
+        $={(self) => {
+          self.set_has_arrow(false);
+          self.set_offset(0, 8);
+        }}
+      >
         <ControlPanel />
       </popover>
     </menubutton>

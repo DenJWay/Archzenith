@@ -1,12 +1,67 @@
 import AstalMpris from "gi://AstalMpris";
-import { getDominantColor } from "../utils/image";
 import { Gtk } from "ags/gtk4";
 import { createBinding, createState, Accessor } from "ags";
-import Picture from "./Picture";
 import GLib from "gi://GLib";
 import Pango from "gi://Pango";
 import AstalApps from "gi://AstalApps";
 import Cava from "./Cava";
+import Gio from "gi://Gio";
+import { execAsync } from "ags/process";
+
+const CACHE_DIR = `${GLib.get_user_cache_dir()}/ags/media`;
+const DEFAULT_COVER = `${GLib.get_home_dir()}/.config/ags/assets/player/player_default.png`;
+
+/**
+ * Try to extract a YouTube thumbnail URL from the player's MPRIS metadata.
+ * Firefox/Zen doesn't set mpris:artUrl for YouTube, but may set xesam:url
+ * to the YouTube page URL, from which we can extract the video ID.
+ */
+export function getYoutubeThumbUrl(player: AstalMpris.Player): string | null {
+  const metaVar = (player as any).metadata;
+  if (!metaVar) return null;
+  // metadata is a GLib.Variant — need recursiveUnpack() to get plain JS values
+  let meta: Record<string, unknown> | null = null;
+  try {
+    meta = typeof metaVar.recursiveUnpack === "function"
+      ? metaVar.recursiveUnpack()
+      : metaVar;
+  } catch {}
+  if (!meta || typeof meta !== "object") return null;
+  const pageUrl = meta["xesam:url"];
+  if (!pageUrl || typeof pageUrl !== "string") return null;
+  // Match youtube.com, music.youtube.com, youtu.be
+  const match = pageUrl.match(
+    /(?:youtube\.com|youtu\.be)\/(?:watch\?v=)?([a-zA-Z0-9_-]{11})/,
+  );
+  if (match) {
+    return `https://i.ytimg.com/vi/${match[1]}/maxresdefault.jpg`;
+  }
+  return null;
+}
+
+export function downloadCover(url: string): Promise<string | null> {
+  try {
+    if (url.startsWith("file://")) {
+      const localPath = decodeURIComponent(url.replace("file://", ""));
+      if (GLib.file_test(localPath, GLib.FileTest.EXISTS)) {
+        return Promise.resolve(localPath);
+      }
+      return Promise.resolve(null);
+    }
+
+    GLib.mkdir_with_parents(CACHE_DIR, 0o755);
+    const hash = GLib.compute_checksum_for_string(GLib.ChecksumType.MD5, url, -1);
+    const localPath = `${CACHE_DIR}/${hash}`;
+    if (GLib.file_test(localPath, GLib.FileTest.EXISTS)) {
+      return Promise.resolve(localPath);
+    }
+    return execAsync(["curl", "-s", "-f", "-L", "-A", "Mozilla/5.0", "-e", "https://www.youtube.com", "-o", localPath, url])
+      .then(() => localPath)
+      .catch(() => null);
+  } catch {
+    return Promise.resolve(null);
+  }
+}
 
 export default ({
   player,
@@ -26,11 +81,7 @@ export default ({
   const [slideDirection, setSlideDirection] = createState<"next" | "prev">(
     "next",
   );
-
-  const dominantColor = createBinding(
-    player,
-    "coverArt",
-  )((path) => getDominantColor(path));
+  const [coverPath, setCoverPath] = createState<string>(DEFAULT_COVER);
 
   const isPlaying = createBinding(
     player,
@@ -44,9 +95,6 @@ export default ({
     return `${min}:${sec0}${sec}`;
   }
 
-  // =========================
-  // Bottom bar (unchanged logic)
-  // =========================
   const bottomBar = () => {
     const title = (
       <label
@@ -72,7 +120,6 @@ export default ({
         class="slider"
         $={(self) => {
           let unsubscribe: (() => void) | null = null;
-
           const updateValue = () => {
             if (!isDragging.get()) {
               const pos = player.position;
@@ -80,31 +127,22 @@ export default ({
               self.set_value(len > 0 ? pos / len : 0);
             }
           };
-
           const gestureClick = new Gtk.GestureDrag();
-
           gestureClick.connect("drag-begin", () => {
             setIsDragging(true);
             unsubscribe?.();
             unsubscribe = null;
           });
-
           gestureClick.connect("drag-update", () => {
             player.position = self.get_value() * player.length;
           });
-
           gestureClick.connect("drag-end", () => {
             player.position = self.get_value() * player.length;
             setIsDragging(false);
-            unsubscribe = createBinding(player, "position").subscribe(
-              updateValue,
-            );
+            unsubscribe = createBinding(player, "position").subscribe(updateValue);
           });
-
           self.add_controller(gestureClick);
-          unsubscribe = createBinding(player, "position").subscribe(
-            updateValue,
-          );
+          unsubscribe = createBinding(player, "position").subscribe(updateValue);
         }}
         visible={createBinding(player, "length")((l) => l > 0)}
       />
@@ -133,9 +171,7 @@ export default ({
         <image
           class="icon"
           tooltip_text={createBinding(player, "identity")((i) => i || "")}
-          iconName={
-            apps.exact_query(player.entry)[0]?.iconName || "audio-x-generic"
-          }
+          iconName={apps.exact_query(player.entry)[0]?.iconName || "audio-x-generic"}
         />
       </box>
     );
@@ -147,18 +183,12 @@ export default ({
         visible={createBinding(player, "can_play")((c) => c)}
       >
         <label
-          label={createBinding(
-            player,
-            "playbackStatus",
-          )((s) => {
+          label={createBinding(player, "playbackStatus")((s) => {
             switch (s) {
-              case AstalMpris.PlaybackStatus.PLAYING:
-                return "";
+              case AstalMpris.PlaybackStatus.PLAYING: return "";
               case AstalMpris.PlaybackStatus.PAUSED:
-              case AstalMpris.PlaybackStatus.STOPPED:
-                return "";
-              default:
-                return "";
+              case AstalMpris.PlaybackStatus.STOPPED: return "";
+              default: return "";
             }
           })}
         />
@@ -167,10 +197,7 @@ export default ({
 
     const prev = (
       <button
-        onClicked={() => {
-          player.previous();
-          setSlideDirection("prev");
-        }}
+        onClicked={() => { player.previous(); setSlideDirection("prev"); }}
         visible={createBinding(player, "can_go_previous")((c) => c)}
       >
         <label label="󰒮" />
@@ -179,10 +206,7 @@ export default ({
 
     const next = (
       <button
-        onClicked={() => {
-          player.next();
-          setSlideDirection("next");
-        }}
+        onClicked={() => { player.next(); setSlideDirection("next"); }}
         visible={createBinding(player, "can_go_next")((c) => c)}
       >
         <label label="󰒭" />
@@ -190,42 +214,35 @@ export default ({
     );
 
     return (
-      <box
-        class="bottom-bar"
-        spacing={5}
-        orientation={Gtk.Orientation.VERTICAL}
-        hexpand
-      >
+      <box class="bottom-bar" spacing={5} orientation={Gtk.Orientation.VERTICAL} hexpand>
         <box class="top-row" spacing={10}>
-          <Picture
-            class={createBinding(
-              player,
-              "playbackStatus",
-            )((s) =>
-              s === AstalMpris.PlaybackStatus.PLAYING
-                ? "cover-art-spinner playing"
-                : "cover-art-spinner paused",
-            )}
-            height={40}
-            width={40}
-            file={createBinding(
-              player,
-              "coverArt",
-            )(
-              (c) =>
-                c ||
-                `${GLib.get_home_dir()}/.config/ags/assets/player/player_default.png`,
-            )}
-          />
+          <overlay heightRequest={40} widthRequest={40}>
+            <image
+              pixelSize={30}
+              iconName="audio-x-generic-symbolic"
+              visible={coverPath((p) => !p || p === DEFAULT_COVER)}
+            />
+            <Gtk.Picture
+              $type="overlay"
+              class={createBinding(player, "playbackStatus")((s) =>
+                s === AstalMpris.PlaybackStatus.PLAYING
+                  ? "cover-art-spinner playing"
+                  : "cover-art-spinner paused"
+              )}
+              visible={coverPath((p) => !!p && p !== DEFAULT_COVER)}
+              file={coverPath((p) =>
+                p && p !== DEFAULT_COVER ? Gio.File.new_for_path(p) : null
+              )}
+              contentFit={Gtk.ContentFit.COVER}
+            />
+          </overlay>
           <box class="info" orientation={Gtk.Orientation.VERTICAL}>
             {title}
             {artist}
           </box>
           <Icon />
         </box>
-
         <box class="separator" vexpand />
-
         <centerbox>
           <box $type="start">{positionLabel}</box>
           <box $type="center" spacing={5}>
@@ -235,15 +252,11 @@ export default ({
           </box>
           <box $type="end">{lengthLabel}</box>
         </centerbox>
-
         {positionSlider}
       </box>
     );
   };
 
-  // =========================
-  // Stack animation (FIXED)
-  // =========================
   const playerStack = new Gtk.Stack({
     transition_duration: 250,
     hexpand: true,
@@ -266,21 +279,16 @@ export default ({
         ? Gtk.StackTransitionType.SLIDE_LEFT
         : Gtk.StackTransitionType.SLIDE_RIGHT,
     );
-
     currentIndex = currentIndex === 0 ? 1 : 0;
     playerStack.set_visible_child_name(names[currentIndex]);
   }
 
-  // =========================
-  // Main overlay
-  // =========================
   const overlay = (
     <overlay
       class={`player ${className || ""}`}
       hexpand
       $={(self) => {
         const controller = new Gtk.EventControllerMotion();
-
         controller.connect("enter", () => {
           const alloc = self.get_allocation();
           if (alloc) setParentWidth(alloc.width);
@@ -294,38 +302,51 @@ export default ({
           return true;
         };
 
-        const timeoutId = GLib.timeout_add(
-          GLib.PRIORITY_DEFAULT,
-          100,
-          checkWidth,
-        );
-
-        self.connect("destroy", () => {
-          if (timeoutId) GLib.source_remove(timeoutId);
-        });
-
+        const timeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 100, checkWidth);
         self.add_controller(controller);
         checkWidth();
 
-        // ✅ SAFE: only switching, not recreating widgets
         createBinding(player, "title").subscribe(() => {
           switchBar(slideDirection.get() || "next");
         });
+
+        let lastUrl: string | null = null;
+        let lastFailed = false;
+        const tryCover = (url: string) => {
+          downloadCover(url).then((p) => {
+            if (p) { setCoverPath(p); lastFailed = false; lastUrl = url; }
+            else { lastFailed = true; }
+          });
+        };
+        const findCoverUrl = (): string | null => {
+          return player.artUrl || getYoutubeThumbUrl(player) || null;
+        };
+        const initialUrl = findCoverUrl();
+        if (initialUrl) tryCover(initialUrl);
+        const coverTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 2000, () => {
+          const url = findCoverUrl();
+          if (url && (url !== lastUrl || lastFailed)) {
+            tryCover(url);
+          }
+          return GLib.SOURCE_CONTINUE;
+        });
+        self.connect("destroy", () => {
+          GLib.source_remove(timeoutId);
+          GLib.source_remove(coverTimer);
+        });
       }}
     >
-      <Picture
-        class="img"
-        height={height}
-        width={width}
-        file={createBinding(
-          player,
-          "coverArt",
-        )(
-          (c) =>
-            c ||
-            `${GLib.get_home_dir()}/.config/ags/assets/player/player_default.png`,
-        )}
-      />
+      <overlay heightRequest={height} widthRequest={width}>
+        <Gtk.Picture
+          $type="overlay"
+          class="img"
+          visible={coverPath((p) => !!p && p !== DEFAULT_COVER)}
+          file={coverPath((p) =>
+            p && p !== DEFAULT_COVER ? Gio.File.new_for_path(p) : null
+          )}
+          contentFit={Gtk.ContentFit.COVER}
+        />
+      </overlay>
 
       <box
         $type="overlay"

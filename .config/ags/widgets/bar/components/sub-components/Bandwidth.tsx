@@ -54,6 +54,8 @@ export default () => {
       </box>
       <popover
         $={(self) => {
+          self.set_has_arrow(false);
+          self.set_offset(0, 8);
           self.connect("notify::visible", () => {
             if (self.visible) self.add_css_class("popover-open");
             else if (self.get_child()) self.remove_css_class("popover-open");

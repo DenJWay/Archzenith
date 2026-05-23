@@ -9,7 +9,7 @@ import {
   setGlobalSetting,
   specialWorkspace,
 } from "../../../variables";
-import { Accessor, createBinding, createComputed, For, With } from "ags";
+import { Accessor, createBinding, createComputed, createState, For, With } from "ags";
 import { Gdk, Gtk } from "ags/gtk4";
 import CustomRevealer from "../../CustomRevealer";
 import { dateFormats } from "../../../constants/date.constants";
@@ -17,15 +17,16 @@ import AstalMpris from "gi://AstalMpris";
 import AstalApps from "gi://AstalApps";
 import Pango from "gi://Pango";
 import { Eventbox } from "../../Custom/Eventbox";
-import Player from "../../Player";
+import Player, { downloadCover, getYoutubeThumbUrl } from "../../Player";
 import Crypto from "../../Crypto";
 import Cava from "../../Cava";
 import Bandwidth from "./sub-components/Bandwidth";
 import GLib from "gi://GLib";
+import Gio from "gi://Gio";
 import { WeatherButton } from "../../Weather";
 import { timeout } from "ags/time";
 import GObject from "ags/gobject";
-import Picture from "../../Picture";
+import { createState } from "ags";
 
 const mpris = AstalMpris.get_default();
 
@@ -38,6 +39,7 @@ function Mpris() {
       <For each={players}>
         {(player) => {
           const [app] = apps.exact_query(player.entry);
+          const [coverPath, setCoverPath] = createState<string | null>(null);
           return (
             <menubutton>
               <overlay
@@ -53,10 +55,36 @@ function Mpris() {
                   // return min-width
                   return `min-width: ${is_playing() ? title_width() + 25 : title_width()}px;`;
                 })}
+                $={(self) => {
+                  let lastUrl: string | null = null;
+                  let lastFailed = false;
+                  const tryCover = (url: string) => {
+                    downloadCover(url).then((p) => {
+                      if (p) { setCoverPath(p); lastFailed = false; lastUrl = url; }
+                      else { lastFailed = true; }
+                    });
+                  };
+                  const findCoverUrl = (): string | null => {
+                    return player.artUrl || getYoutubeThumbUrl(player) || null;
+                  };
+                  const initialUrl = findCoverUrl();
+                  if (initialUrl) tryCover(initialUrl);
+                  const timer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 2000, () => {
+                    const url = findCoverUrl();
+                    if (url && (url !== lastUrl || lastFailed)) {
+                      tryCover(url);
+                    }
+                    return GLib.SOURCE_CONTINUE;
+                  });
+                  self.connect("destroy", () => GLib.source_remove(timer));
+                }}
               >
-                <Picture
-                  class={"cover-art"}
-                  file={createBinding(player, "coverArt")}
+                <box />
+                <Gtk.Picture
+                  $type="overlay"
+                  class="cover-art"
+                  file={coverPath((p) => p ? Gio.File.new_for_path(p) : null)}
+                  contentFit={Gtk.ContentFit.COVER}
                 />
                 <box class={"content"} $type="overlay" spacing={3}>
                   <Cava
@@ -113,6 +141,8 @@ function Mpris() {
               </overlay>
               <popover
                 $={(self) => {
+                  self.set_has_arrow(false);
+                  self.set_offset(0, 8);
                   self.connect("notify::visible", () => {
                     if (self.visible) self.add_css_class("popover-open");
                     else if (self.get_child())

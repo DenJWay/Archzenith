@@ -131,12 +131,13 @@ function Workspaces() {
           hyprland.dispatch(`hl.dsp.focus({workspace = ${id}})`, "")
         }
         $={(self) => {
-          // --- POPOVER ---
           const popover = new Gtk.Popover({
-            has_arrow: true,
+            has_arrow: false,
             position: Gtk.PositionType.BOTTOM,
             autohide: false,
           });
+          (popover as any).set_has_arrow(false);
+          (popover as any).set_offset(0, 8);
 
           popover.set_child(workspaceClientLayout(workspace));
           popover.set_parent(self);

@@ -10,9 +10,18 @@ export default function ({
 }) {
   return (
     <box
-      class={`calendarBox ${className ?? ""}`}
+      class={`calendar-widget ${className ?? ""}`}
       orientation={Gtk.Orientation.VERTICAL}
+      spacing={8}
     >
+      <box class="header" spacing={8}>
+        <label
+          class="title"
+          label="Calendar"
+          hexpand
+          halign={Gtk.Align.START}
+        />
+      </box>
       <Gtk.Calendar
         canFocus={false}
         focusOnClick={false}

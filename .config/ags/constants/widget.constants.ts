@@ -1,5 +1,5 @@
 import { WidgetSelector } from "../interfaces/widgetSelector.interface";
-import BooruViewer from "../widgets/leftPanel/components/BooruViewer";
+import WallpaperViewer from "../widgets/leftPanel/components/WallpaperViewer";
 import ChatBot from "../widgets/leftPanel/components/ChatBot";
 import CustomScripts from "../widgets/leftPanel/components/CustomScripts";
 import Donations from "../widgets/leftPanel/components/Donations";
@@ -112,9 +112,9 @@ export const leftPanelWidgetSelectors: WidgetSelector[] = [
     enabled: true,
   },
   {
-    name: "BooruViewer",
+    name: "WallpaperViewer",
     icon: "",
-    widget: () => BooruViewer(),
+    widget: () => WallpaperViewer(),
     enabled: false,
   },
   {

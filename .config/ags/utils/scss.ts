@@ -25,13 +25,13 @@ export function refreshCss() {
   const scss = `${scss_dir}/style.scss`;
 
   exec(`bash -c "mkdir -p ${tmpDir} && echo '
-        $OPACITY: ${globalSettings.peek().ui.opacity.value};
+        $OPACITY: ${Number(globalSettings.peek().ui.opacity.value).toFixed(2)};
         $FONT-SIZE: ${globalSettings.peek().ui.fontSize.value}px;
         $SCALE: ${globalSettings.peek().ui.scale.value}px;
         ' | cat - ${defaultColors} \
         $([ -f ${walScssColors} ] && echo ${walScssColors}) \
         $([ -f ${walCssColors} ] && echo ${walCssColors}) \
-        ${scss} > ${tmpScss} && sassc ${tmpScss} ${tmpCss} -I ${scss_dir}"`);
+        ${scss} > ${tmpScss} && sass ${tmpScss} ${tmpCss} -I ${scss_dir}"`);
 
   App.reset_css();
   App.apply_css(tmpCss);

@@ -1,5 +1,5 @@
 import { Astal } from "ags/gtk4";
-import { Waifu } from "../class/BooruImage";
+import { WallpaperImage } from "../class/WallpaperImage";
 import { Api } from "./api.interface";
 import { WidgetSelector } from "./widgetSelector.interface";
 
@@ -62,7 +62,7 @@ export interface Settings {
   waifuWidget: {
     visibility: boolean;
     input_history: string;
-    current: Waifu;
+    current: WallpaperImage;
     api: Api;
   };
   rightPanel: {
@@ -75,13 +75,13 @@ export interface Settings {
     api: Api;
     imageGeneration: boolean;
   };
-  booru: {
+  wallpaper: {
     api: Api;
     tags: string[];
     limit: number;
     page: number;
     columns: number;
-    bookmarks: Waifu[];
+    bookmarks: WallpaperImage[];
     selectedTab: string;
   };
   leftPanel: {
@@ -106,18 +106,6 @@ export interface Settings {
   };
   apiKeys: {
     openrouter: {
-      user: AGSSetting;
-      key: AGSSetting;
-    };
-    danbooru: {
-      user: AGSSetting;
-      key: AGSSetting;
-    };
-    gelbooru: {
-      user: AGSSetting;
-      key: AGSSetting;
-    };
-    safebooru: {
       user: AGSSetting;
       key: AGSSetting;
     };

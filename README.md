@@ -1,216 +1,233 @@
-# **Arch Eclipse**
-
-# Overview
-
-![overview](.github/assets/overview.png)
-
-# Description
-
-This is my daily driver configuration that I use on both my laptop and desktop for coding, gaming, trading, browsing the web, etc., with Dvorak in mind. I am constantly adding new features and improvements.
-
-I use Arch BTW.. :)
-
-> **Feel free to open an issue ♡ (anything you can think of)!**
-
-# Discord
-
-Official [Discord](https://discord.gg/fMGt4vH6s5) server.
-
-# Features
-
-- **Dynamic wallpapers (static/animated)** based on each workspace: Custom scripts & [Hyprpaper](https://github.com/hyprwm/hyprpaper) / [Mpvpaper](https://github.com/GhostNaN/mpvpaper)
-- **Dynamic color schemes** based on current wallpaper: Custom scripts & [PyWal](https://github.com/dylanaraps/pywal)
-- **Global Theme switcher (Light/Dark)**: Custom scripts
-- **Ags `GTK4-V3` widgets** ~~(Eww replaced & Ags `GTK3-V2` replaced)~~: _these are just some of the features_
-  - Dynamic Color schemes based on current wallpaper `pywal`
-  - Dark/light modes `pywal`
-  - Main bar `switchable widgets`
-    - Workspace Overview
-    - Bandwidth speed monitor
-    - Weather
-    - Media Player
-    - Tray System
-    - Notification Popups
-    - Crypto display
-  - Application launcher ~~(Rofi replaced)~~
-    - Clipboard History
-    - App launcher
-    - Emojis
-    - Arithmetics
-    - Url forwarding to default browser
-    - Custom commands
-  - Wallpaper switcher for each workspace (static/animated)
-  - Keystroke Visualizer `optional`
-  - Right Panel `optional & switchable widgets`
-    - Waifu display -- using [Danbooru](https://danbooru.donmai.us) & [Gelbooru](https://gelbooru.com) APIs & Custom Images/Gifs
-    - Media Player
-    - Notification history
-    - Calendar
-    - Script Timer
-    - Crypto Viewer
-  - Left Panel
-    - Chat Bot -- multiple APIs
-    - Booru Viewer -- using [Danbooru](https://danbooru.donmai.us) & [Gelbooru](https://gelbooru.com) APIs
-    - Manga Reader -- Using [MangaDex](https://mangadex.org/) API `WIP`
-    - Hyprland/Ags settings
-    - Custom Scripts
-    - Keybinds display
-  - User Panel (logout etc...)
-- **High-quality wallpapers (static/animated)** from [Danbooru](https://danbooru.donmai.us), [Yandere](https://yande.re), & [Gelbooru](https://gelbooru.com)
-
-# Current Workflow
-
-> **Important:** Screenshots below ⊽
-
-| W1  | W2      | W3  | W4                                                  | W5                                           | W6                                                  | W7                                                                            | W8  | W9  | W10   |
-| --- | ------- | --- | --------------------------------------------------- | -------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------- | --- | --- | ----- |
-| --- | Browser | --- | [Spotify](https://wiki.archlinux.org/title/spotify) | [Btop](https://github.com/aristocratos/btop) | [Discord](https://wiki.archlinux.org/title/Discord) | [Steam](https://wiki.archlinux.org/title/steam)/[Lutris](https://lutris.net/) | --- | --- | Games |
-
-- **W`id`**: Workspace with corresponding ID.
-- **`---`**: Placeholder, any app can go here.
-- **`name`**: Application that opens automatically in its designated workspace.
-
-# To-Do List
-
-- **Users: Any suggestions or issues?**
-- Add tutorials for each part of the dot-files **(WIP)**
-- Optimizing performance to squeeze more FPS out of games **(WIP)**
-- Continuous improvements and polishing **(INDEFINITELY)**
-
-# KeyBinds
-
-KeyBinds are displayed and organized in the [Left Panel](#left-panel) or in form of text [Here](https://github.com/AymanLyesri/hyprland-conf/blob/master/.config/hypr/configs/keybinds.conf), be sure to check them out!
-
-# Installation and Update
-
-## Required Dependencies and packages
-
-- [Arch Linux](https://archlinux.org/) (Other Arch-based distributions may work, with varying degrees of success)
-- [Hyprland](https://hyprland.org/) (Make sure hyprland works properly before installing the dots)
-- [Necessary packages](https://github.com/AymanLyesri/hyprland-conf/blob/master/.config/hypr/pacman/pkglist.txt) (do not worry they will be installed automatically)
-
-## Installation Guide
-
-> Run this one liner in the terminal
-
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/AymanLyesri/ArchEclipse/refs/heads/master/.config/hypr/maintenance/INSTALL.sh)"
-```
-
-## Update Guide
-
-> To update the config and its related pkgs Simply run `archeclipse` in the terminal
-
-```bash
-archeclipse
-```
-
-# Tips
-
-- User Icon is stored in `$HOME/.face.icon`
-- Press `SUPER + w` to select the wallpaper you like
-- Custom wallpapers should be added in `$HOME/.config/wallpapers/custom`
-- Custom hyprland configuration should be put in `$HOME/.config/hypr/configs/custom`
-
-> **Important**: If you encounter any problems, no matter how small, please feel free to open an issue. I’m happy to help! :)
-
-# Additional Notes
-
-- Machines with batteries (aka: laptops) require `upower` to be installed for battery monitoring to work properly.
-
-<br><br>
-
 <div align="center">
 
-# ❤️ Support My Work
-
-<a href="https://ko-fi.com/aymanlyesri">
-  <img src="https://img.shields.io/badge/☕_Ko--fi-29ABE0?style=for-the-badge&logo=ko-fi&logoColor=white" />
-</a>
-<a href="https://www.buymeacoffee.com/aymanlyesri">
-  <img src="https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000" />
-</a>
-<a href="https://paypal.me/LyesriAyman">
-  <img src="https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" />
-</a>
-<br>
-<img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&size=16&pause=2500&color=F7931A&center=true&vCenter=true&width=420&height=28&lines=Supporting+open-source+development+❤;Every+donation+helps+🚀" />
-
-<table>
-<tr>
-<td align="center">
-
-**₿ Bitcoin**
-
-```txt
-1JisW9xeatCFadtgsenjbpCcFePZGPyXow
+```
+    ___               __                      _ __  __  
+   /   |  ___________/ /_  ________  ____  (_) /_/ /_ 
+  / /| | / ___/ ___/ __ \/_  /_  / / __ \/ / __/ __ \
+ / ___ |/ /  / /__/ / / / / /_/ /_/ / / / / /_/ / / / 
+/_/  |_/_/   \___/_/ /_/ /___/___/_/ /_/_/\__/_/ /_/  
 ```
 
-</td>
-<td align="center">
+**A premium, performance-focused Arch Linux + Hyprland desktop environment.**  
+*Customized, extended, and polished fork of the beautiful upstream [ArchEclipse](https://github.com/AymanLyesri/ArchEclipse).*
 
-**Ξ Ethereum / BSC**
-
-```txt
-0x52d06d47bb9dc75eaf027f18cb197d5817989a96
-```
-
-</td>
-</tr>
-</table>
-
-⭐ Add a Star if you enjoy the project
+[![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)](https://archlinux.org/)
+[![Hyprland](https://img.shields.io/badge/Hyprland-58E1FF?style=for-the-badge&logo=wayland&logoColor=black)](https://hyprland.org/)
+[![AGS](https://img.shields.io/badge/AGS-v2_Astal-FF79C6?style=for-the-badge)](https://github.com/Aylur/ags)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
 </div>
 
-<br><br>
+---
 
-# Star History
+## 📸 Screenshots
 
-[![Star History Chart](https://api.star-history.com/svg?repos=aymanlyesri/hyprland-conf&type=Date)](https://star-history.com/#aymanlyesri/hyprland-conf&Date)
+> [!NOTE]
+> Below are showcase screenshots of Archzenith in action, demonstrating its modern widget engine and dynamic theming features.
 
-# Visuals
+### Upstream Showcase (Overview)
+*Original design layout and full widget panel setup.*
+<div align="center">
 
-## Application Launcher
+![Overview](https://raw.githubusercontent.com/AymanLyesri/ArchEclipse/refs/heads/master/.github/assets/overview.png)
 
-![image](.github/assets/app-launcher.png)
+</div>
 
-## Right Panel
+---
 
-> You can customize the widget layout however you want!
+### New Screenshots
 
-| Example Layout                                    | Example Layout                                    |
-| ------------------------------------------------- | ------------------------------------------------- |
-| ![image](.github/assets/right-panel-layout-1.png) | ![image](.github/assets/right-panel-layout-2.png) |
+#### 🌅 Crimson Sunrise Theme
+*A warm, sleek dark-mode configuration showcasing clean panels, workspace-aware widget indicators, and beautiful spacing.*
 
-## Left Panel
+<div align="center">
 
-| Chat Bot                                        | Booru Viewer                                                                                    |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| ![image](.github/assets/left-panel-chatbot.png) | ![image](.github/assets/left-panel-booru-1.png) ![image](.github/assets/left-panel-booru-2.png) |
+![Crimson Sunrise](./Screenshots/crimson%20Sunrise.webp)
 
-| Hyprland & Panel settings                        | KeyBinds Display                                 |
-| ------------------------------------------------ | ------------------------------------------------ |
-| ![image](.github/assets/left-panel-settings.png) | ![image](.github/assets/left-panel-keybinds.png) |
+</div>
 
-## Wallpaper Switcher
+#### 🟢 Launcher & Widget Panel (Green Theme)
+*Showing off the premium search drawer launcher, high-fidelity blur filters, and fluid color integration matching the dynamic wallpaper system.*
 
-![wallpaper-switcher](.github/assets/wallpaper-switcher.png)
+<div align="center">
 
-## Workspace OverView
+![Launcher in Green](./Screenshots/luancher%20in%20grean.webp)
 
-![workspace-overview](.github/assets/workspace-overview.gif)
+</div>
 
-## Keystroke Visualizer `optional`
+---
 
-![keystroke-visualizer](.github/assets/keystroke-visualizer.gif)
+## ✨ Features
 
-## Theme Switching
+| Category | Component & Project Links | Description |
+| :--- | :--- | :--- |
+| 🪟 **Window Manager** | [Hyprland](https://hyprland.org/) | Wayland-based, incredibly fluid dynamic tiling window manager |
+| 🎨 **Widgets & Bar** | [Aylur's GTK Shell (AGS v2 / Astal)](https://github.com/Aylur/ags) | Custom premium desktop panels, launcher, and unified control hub |
+| 🐚 **Shell** | [Fish](https://fishshell.com/) + [Starship](https://starship.rs/) | Fast interactive shell with custom prompt styling and context syntax |
+| 🎵 **Audio Backend** | [Pipewire](https://pipewire.org/) + [Pamixer](https://github.com/cdemoulins/pamixer) | Modern low-latency pipeline with granular terminal level controllers |
+| 📺 **Wallpaper** | [Hyprpaper](https://github.com/hyprwm/hyprpaper) | Lightweight compositor companion featuring workspace-aware controls |
+| 🔒 **Lock Screen** | [Hyprlock](https://github.com/hyprwm/hyprlock) | Modern, secure, and fully customized lock system |
+| 🎨 **Color Engine** | [kde-material-you-colors](https://github.com/luisbocanegra/kde-material-you-colors) | Dynamically tailors UI schemes across GTK, Qt, and core modules |
+| 📂 **File Manager** | [Dolphin](https://apps.kde.org/dolphin/) | Fast file navigation with uniform Qt6/GTK application styling |
+| 🖥️ **Sys Monitor** | [Btop](https://github.com/aristocratos/btop) | Premium terminal-based resource viewer |
+| 🔐 **Bluetooth** | [Blueman](https://github.com/blueman-project/blueman) | Complete Bluetooth adapter daemon & device manager interface |
+| 📡 **Network** | [NetworkManager](https://networkmanager.dev/) + `nm-applet` | Robust network daemon with lightweight panel indicator applet |
+| 🔑 **Auth Agent** | [Hyprpolkitagent](https://github.com/hyprwm/hyprpolkitagent) | Native Hyprland policy kit integration framework |
+| ✏️ **Typography** | JetBrains Mono Nerd Font | Outstanding design typography coupled with high-density Noto Emoji |
+| 🖱️ **Cursors** | [Phinger Cursors](https://github.com/phisch/phinger-cursors) | Modern, highly visible crosshair & standard icon sets |
 
-| Dark Theme + Custom colors based on wallpaper | Light Theme + Custom colors based on wallpaper |
-| --------------------------------------------- | ---------------------------------------------- |
-| ![image](.github/assets/dark-theme.png)       | ![image](.github/assets/light-theme.png)       |
+---
 
-## User Panel
+## 📦 Modular Package Sections
 
-![user-panel](.github/assets/user-panel.gif)
+The premium installer breaks setup down into **7 modular sections**, allowing you to customize your setup interactively:
+
+1. **Desktop Shell & Widgets** — AGS widget architecture, Astal metadata, and SASS/CSS compilers.
+2. **Window Manager & Compositor** — Hyprland core compositor, hyprlock, hyprpaper, cursors, and auth agent.
+3. **Shell & System Utilities** — Fish shell, Starship prompt, btop, fastfetch, jq, bat, socat, and custom plugins.
+4. **Hardware & Media Control** — Pipewire audio backend, Blueman bluetooth suite, NetworkManager integration, and device keys.
+5. **Media Playback** — VLC media player layers.
+6. **Look & Feel Theme Layers** — SDDM themes, JetBrains font, material-you core engine, and Qt5/Qt6 compatibility.
+7. **Compilation Tools** — Essential build utilities including cmake, meson, gcc, cpio, and helper bundles.
+
+---
+
+## ⚙️ Installation
+
+### Prerequisites
+
+- A fresh or existing **Arch Linux** installation.
+- A functional terminal base environment (e.g., standard tty shell with internet).
+- `git` installed (`sudo pacman -S git`).
+
+### Interactive Setup
+
+Clone the project repository and run the automated interactive shell installer:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/Archzenith.git
+cd Archzenith
+chmod +x install.sh
+./install.sh
+```
+
+### Installation Pipeline
+
+```
+┌──────────────────────────────────────────────────────────┐
+│ 1. sudo Check & Privilege Preservation                   │
+└───────────────────────────┬──────────────────────────────┘
+                            ▼
+┌──────────────────────────────────────────────────────────┐
+│ 2. Smart Backup (~/.config -> ~/.config_bak_<timestamp>)  │
+└───────────────────────────┬──────────────────────────────┘
+                            ▼
+┌──────────────────────────────────────────────────────────┐
+│ 3. AUR Helper Validation (Installs 'yay' if missing)     │
+└───────────────────────────┬──────────────────────────────┘
+                            ▼
+┌──────────────────────────────────────────────────────────┐
+│ 4. Interactive Package Selection (7 Modular Sections)    │
+└───────────────────────────┬──────────────────────────────┘
+                            ▼
+┌──────────────────────────────────────────────────────────┐
+│ 5. Optional Flat Icon Set Deploy (Tela Icon Theme)       │
+└───────────────────────────┬──────────────────────────────┘
+                            ▼
+┌──────────────────────────────────────────────────────────┐
+│ 6. Launch & Enjoy! (Log into your new Hyprland session)  │
+└──────────────────────────────────────────────────────────┘
+```
+
+---
+
+## ⌨️ Key Bindings Cheat Sheet
+
+### 🗔 Window Management
+| Keybind | Action |
+| :--- | :--- |
+| `SUPER + Q` | Close active window |
+| `SUPER + F` | Toggle window fullscreen state |
+| `SUPER + S` | Toggle window maximize state |
+| `SUPER + Space` | Toggle window float mode |
+| `SUPER + [1–0]` | Switch to active workspaces `1` through `10` |
+
+### 🚀 Application Launchers
+| Keybind | Action |
+| :--- | :--- |
+| `SUPER + T` | Open terminal emulator (Kitty) |
+| `SUPER + W` | Open web browser (Zen) |
+| `SUPER + E` | Open file manager (Dolphin) |
+| `SUPER + A` | Open unified AGS applications drawer |
+
+### 🎛️ Desktop & Widget Controls
+| Keybind | Action |
+| :--- | :--- |
+| `SUPER + B` | Live refresh the status bar and widgets |
+| `SUPER + M` | Toggle status media panel controls |
+| `SUPER + R` | Toggle right side information panel drawer |
+| `SUPER + L` | Toggle left side control center drawer |
+| `SUPER + SHIFT + W` | Launch interactive wallpaper switcher utility |
+
+### 🛠️ System & Session Actions
+| Keybind | Action |
+| :--- | :--- |
+| `SUPER + SHIFT + S` | Capture custom screen region screenshot |
+| `Print` | Capture full-screen screenshot |
+| `SUPER + SHIFT + R` | Start screen recording |
+| `SUPER + P` | Open `btop` system monitor on workspace `5` |
+| `SUPER + SHIFT + Escape` | Lock desktop session (Hyprlock) |
+| `SUPER + CTRL + Escape` | Suspend system session |
+| `SUPER + Escape` | Toggle user options panel (Logout / Power Actions) |
+
+---
+
+## 📁 Configuration Directory Structure
+
+Here is a map of the deployed files and where to make customizations:
+
+```
+Archzenith/
+├── install.sh             # High-fidelity shell installer script
+├── Screenshots/           # Theme visual assets
+└── .config/
+    ├── ags/               # Premium desktop widgets & bars (TypeScript + SCSS)
+    ├── cava/              # Desktop audio spectrum visualizer profiles
+    ├── fastfetch/         # Modern console system specs card
+    ├── fish/              # Interactive modern terminal shell configuration
+    ├── hypr/              # Core Hyprland configuration framework
+    │   ├── config/        # Keybinds, animations, and desktop decorations
+    │   ├── scripts/       # Control utilities (screenshooter, locker, panels)
+    │   ├── theme/         # Color scheme application engines
+    │   └── pacman/        # Clean target lists & check script suites
+    ├── kitty/             # GPU-accelerated terminal profiles
+    ├── pipewire/          # Complete audio subsystem settings
+    └── starship.toml      # Universal shell prompt style configurations
+```
+
+---
+
+## 🙏 Credits
+
+This configuration is based on and heavily inspired by the outstanding work of:
+
+> **[AymanLyesri](https://github.com/AymanLyesri)** — Original author of [ArchEclipse](https://github.com/AymanLyesri/ArchEclipse)  
+> *Highly polished, performance-focused Arch Linux + Hyprland dotfiles with dynamic theming, custom widgets, and a fast, modern workflow.*
+
+All credit for the original AGS widget architecture, Hyprland configuration setup, and core utility scripts belongs to him. Archzenith is a personalized fork with optimized package targets, updated components, and a custom interactive installation wrapper.
+
+---
+
+## 📝 License
+
+Distributed under the MIT License. See [LICENSE](LICENSE) for more details.
+
+---
+
+<div align="center">
+
+*Made with ❤️ on Arch Linux*
+
+⭐ Star the repository if you enjoy using it!
+
+</div>

@@ -1466,7 +1466,7 @@ export default (): JSX.Element => {
         <Progress
           status={progressStatus}
           transitionType={Gtk.RevealerTransitionType.SWING_DOWN}
-          custom_class="booru-progress"
+          custom_class="wallpaper-progress"
         />
         <BottomBar />
       </box>
