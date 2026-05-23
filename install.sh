@@ -146,11 +146,11 @@ check_aur_helper
 # Define package arrays for the 7 Sections
 sec1_pkgs=("aylurs-gtk-shell-git" "gst-libav" "libastal-meta" "dart-sass" "sassc")
 sec2_pkgs=("hyprland" "hyprcursor" "hyprlock" "hyprpaper" "hyprpolkitagent")
-sec3_pkgs=("fish" "starship" "btop" "fastfetch" "fd" "jq" "translate-shell" "python2-bin" "python-requests" "bat" "bc" "p7zip" "cron" "lsd" "socat")
-sec4_pkgs=("pipewire" "pamixer" "pavucontrol" "playerctl" "brightnessctl" "bluez" "bluez-utils" "blueman-git" "network-manager-applet" "networkmanager")
+sec3_pkgs=("fish" "starship" "btop" "fastfetch" "translate-shell" "bat" "bc" "cron" "lsd" )
+sec4_pkgs=("pipewire" "pamixer" "pavucontrol" "playerctl" "brightnessctl" "bluez" "bluez-utils" "blueman" "network-manager-applet" "networkmanager")
 sec5_pkgs=("vlc" "noise-suppression-for-voice")
-sec6_pkgs=("sddm" "where-is-my-sddm-theme-git" "gtk4" "libadwaita" "gnome-themes-extra" "gvfs" "ttf-jetbrains-mono-nerd" "noto-fonts-emoji" "phinger-cursors" "kde-material-you-colors-git" "qt5ct" "qt6ct-kde" "cwal" "c-lolcat")
-sec7_pkgs=("cmake" "meson" "cpio" "pkg-config" "git" "gcc" "libwebp-utils")
+sec6_pkgs=("sddm" "gtk4" "libadwaita""noto-fonts-emoji" "phinger-cursors" "kde-material-you-colors" "qt5ct" "qt6ct-kde" "cwal" "c-lolcat")
+sec7_pkgs=("cmake" "meson" "cpio" "pkg-config" "gcc" "libwebp-utils")
 
 # Interactive installer loop for each of the 7 sections
 install_section() {
