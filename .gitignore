@@ -1,0 +1,14 @@
+# Custom Local Scripts
+sync.sh
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
