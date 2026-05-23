@@ -191,6 +191,38 @@ install_section 5 "Screenshots & Media Playback" "Installs VLC media player."
 install_section 6 "Look & Feel (Themes & Fonts)" "Installs fonts, display manager theme, cursor packages, material color scheme, and configuration toolkits."
 install_section 7 "Compilation Tools" "Installs base build layers, dependency compilers, package configuration, and assets utility modules."
 
+# Configure Kitty as the system-wide default terminal
+print_header "Kitty Terminal Configuration"
+echo -e "${YELLOW}Setting kitty as the default terminal emulator...${NC}"
+
+# Set TERMINAL env var in .zshrc
+if ! grep -q "export TERMINAL=kitty" "$HOME/.zshrc" 2>/dev/null; then
+    sed -i "1 a export TERMINAL=kitty" "$HOME/.zshrc" 2>/dev/null || \
+    echo -e "\nexport TERMINAL=kitty" >> "$HOME/.zshrc"
+    print_success "Added TERMINAL=kitty to ~/.zshrc"
+fi
+
+# Set KDE terminal application
+mkdir -p "$HOME/.config"
+if command -v kwriteconfig6 &>/dev/null; then
+    kwriteconfig6 --file kdeglobals --group General --key TerminalApplication kitty
+    kwriteconfig6 --file dolphinrc --group General --key TerminalApplication kitty
+    print_success "Set kitty as KDE terminal application"
+fi
+
+# Create xdg-terminal-exec wrapper
+mkdir -p "$HOME/.local/bin"
+if [ ! -f "$HOME/.local/bin/xdg-terminal-exec" ]; then
+    cat > "$HOME/.local/bin/xdg-terminal-exec" << 'XEOF'
+#!/bin/bash
+exec kitty "$@"
+XEOF
+    chmod +x "$HOME/.local/bin/xdg-terminal-exec"
+    print_success "Created xdg-terminal-exec wrapper"
+fi
+
+print_success "Kitty configured as system-wide default terminal"
+
 # Ask user if they want to install the Tela Icon Theme
 print_header "Tela Icon Theme Installation"
 echo -e "The ${BOLD}Tela Icon Theme${NC} is a colorful, modern, flat icon set designed for Linux."
