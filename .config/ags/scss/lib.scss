@@ -204,9 +204,6 @@ popover {
     background: transparent;
     box-shadow: unset;
     border: unset;
-    * {
-      transition: all 0.2s;
-    }
     button {
       @include button;
     }
@@ -257,5 +254,23 @@ flowbox > flowboxchild:first-child {
   .circular-progress-icon {
     color: $foreground;
     font-size: 0.9em;
+  }
+}
+
+popover,
+popover contents {
+  border: 1px solid rgba($color4, 0.5) !important;
+  border-radius: 10px !important;
+  background-color: $background-secondary !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+
+  separator,
+  menu separator,
+  .menu-separator {
+    background-color: rgba($color4, 0.4) !important;
+    color: rgba($color4, 0.4) !important;
+    border-color: rgba($color4, 0.4) !important;
+    border: none !important;
+    min-height: 1px !important;
   }
 }

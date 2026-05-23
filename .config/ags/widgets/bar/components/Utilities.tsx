@@ -289,6 +289,20 @@ function Volume() {
   );
 }
 
+export const activeTrayButtons = new Set<Gtk.MenuButton>();
+
+export function refreshTrayMenus() {
+  for (const btn of activeTrayButtons) {
+    try {
+      const model = btn.menuModel;
+      btn.menuModel = null;
+      btn.menuModel = model;
+    } catch (e) {
+      console.error("Error refreshing tray menu:", e);
+    }
+  }
+}
+
 function Tray() {
   const tray = AstalTray.get_default();
   const items = createBinding(tray, "items");
@@ -296,26 +310,40 @@ function Tray() {
 
   const init = (btn: Gtk.MenuButton, item: AstalTray.TrayItem) => {
     try {
+      activeTrayButtons.add(btn);
+      btn.connect("destroy", () => {
+        activeTrayButtons.delete(btn);
+      });
       btn.menuModel = item.menuModel;
-      btn.insert_action_group("dbusmenu", item.actionGroup);
+      if (item.actionGroup) {
+        btn.insert_action_group("dbusmenu", item.actionGroup);
+      }
       
-      const connId = item.connect("notify::action-group", () => {
+      const updateMenu = () => {
         try {
-          if (btn && typeof btn.insert_action_group === "function" && item && item.actionGroup) {
-            btn.insert_action_group("dbusmenu", item.actionGroup);
+          if (btn && typeof btn.insert_action_group === "function") {
+            btn.menuModel = null;
+            btn.menuModel = item.menuModel;
+            if (item.actionGroup) {
+              btn.insert_action_group("dbusmenu", item.actionGroup);
+            }
           }
         } catch (e) {
-          console.error("Error updating system tray action group:", e);
+          console.error("Error updating system tray menu:", e);
         }
-      });
+      };
+
+      const actionGroupConnId = item.connect("notify::action-group", updateMenu);
+      const menuModelConnId = item.connect("notify::menu-model", updateMenu);
       
       btn.connect("destroy", () => {
         try {
-          if (item && typeof item.disconnect === "function" && connId) {
-            item.disconnect(connId);
+          if (item && typeof item.disconnect === "function") {
+            if (actionGroupConnId) item.disconnect(actionGroupConnId);
+            if (menuModelConnId) item.disconnect(menuModelConnId);
           }
         } catch (e) {
-          console.error("Error disconnecting system tray action-group notify:", e);
+          console.error("Error disconnecting system tray notify signals:", e);
         }
       });
     } catch (e) {

@@ -207,9 +207,20 @@ treeview.view:selected:hover,
 row:selected,
 listboxrow:selected,
 .view:selected,
-.view:selected:focus {{
+.view:selected:focus,
+modelbutton:hover,
+modelbutton:selected,
+popover modelbutton:hover,
+popover modelbutton:selected,
+menuitem:hover,
+menuitem:selected {{
   background-color: @theme_selected_bg_color;
   color: @theme_selected_fg_color;
+}}
+
+/* Disable slow, lagging text and label transitions */
+label, text {{
+  transition: none !important;
 }}
 """
     try:
@@ -289,9 +300,22 @@ def generate_gtk4_css(t):
 row:selected,
 listboxrow:selected,
 .view:selected,
-.view:selected:focus {{
+.view:selected:focus,
+modelbutton:hover,
+modelbutton:selected,
+popover modelbutton:hover,
+popover modelbutton:selected,
+popover button:hover,
+popover button:selected,
+popover listboxrow:hover,
+popover listboxrow:selected {{
   background-color: {t['accent_color']};
   color: {t['accent_fg_color']};
+}}
+
+/* Disable slow, lagging text and label transitions */
+label, text {{
+  transition: none !important;
 }}
 """
     try:
@@ -309,16 +333,29 @@ def main():
     bg_luminance = (0.2126 * bg_r + 0.7152 * bg_g + 0.0722 * bg_b) / 255
     is_dark = bg_luminance < 0.5
     
-    theme_name = "adw-gtk3-dark" if is_dark else "adw-gtk3"
-    try:
-        subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", "gtk-theme", theme_name], check=True)
-        print(f"✔ Dynamic system GTK theme set via gsettings to {theme_name}")
-    except Exception as e:
-        print(f"⚠ Failed to set gsettings theme dynamically: {e}")
-        
+    # First, generate the custom CSS files and settings.ini so they are ready on disk
     generate_settings_ini(is_dark)
     generate_gtk3_css(tokens)
     generate_gtk4_css(tokens)
+    
+    # Then, perform the gsettings theme toggle to trigger hot-reloading for running GTK apps
+    theme_name = "adw-gtk3-dark" if is_dark else "adw-gtk3"
+    try:
+        import time
+        temp_theme = "Adwaita" if theme_name != "Adwaita" else "adw-gtk3"
+        subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", "gtk-theme", temp_theme], check=True)
+        time.sleep(0.2)
+        subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", "gtk-theme", theme_name], check=True)
+        print(f"✔ Dynamic system GTK theme set via gsettings to {theme_name} (hot-reloaded)")
+    except Exception as e:
+        print(f"⚠ Failed to set gsettings theme dynamically: {e}")
+
+    # Request the running AGS instance to recompile and apply the new CSS dynamically (seamless!)
+    try:
+        subprocess.run(["ags", "request", "reload-css"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        print("✔ Requested running AGS instance to reload CSS dynamically (seamless)")
+    except Exception as e:
+        print(f"⚠ Failed to request AGS CSS reload: {e}")
 
 
 if __name__ == "__main__":

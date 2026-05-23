@@ -1,6 +1,7 @@
 import app from "ags/gtk4/app";
 import Bar from "./widgets/bar/Bar";
-import { getCssPath } from "./utils/scss";
+import { getCssPath, refreshCss } from "./utils/scss";
+import { refreshTrayMenus } from "./widgets/bar/components/Utilities";
 import { logTime, logTimeWidget } from "./utils/time";
 import { compileBinaries } from "./utils/gcc";
 import BarHover from "./widgets/bar/BarHover";
@@ -141,6 +142,15 @@ app.start({
         prefillLauncherInput(appLauncher as any, "note ");
       }
       response("Notes widget opened.");
+      return;
+    } else if (cmd == "reload-css") {
+      try {
+        refreshCss();
+        refreshTrayMenus();
+        response("CSS reloaded successfully.");
+      } catch (e) {
+        response(`Error reloading CSS: ${e}`);
+      }
       return;
     }
     response("unknown command");
